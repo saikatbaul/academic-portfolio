@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saikat Baul | Lecturer of Computer Science</title>
+    
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        academic: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        accent: {
+                            light: '#0d9488', // Teal 600
+                            DEFAULT: '#0f766e', // Teal 700
+                            dark: '#14b8a6', // Teal 500 (for dark mode)
+                            gold: '#b45309', // Amber 700
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for subtle animations & scrollbar -->
+    <style>
+        /* Smooth accordion transition for abstracts */
+        .abstract-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, opacity 0.35s ease-out, margin-top 0.35s ease-out;
+            opacity: 0;
+        }
+        .abstract-content.open {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 0.75rem;
+        }
+
+        /* Modal backdrop transition */
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease-in-out;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.25s ease-out;
+        }
+        .modal-overlay.active .modal-panel {
+            transform: scale(1) translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 transition-colors duration-300 font-sans antialiased selection:bg-teal-600 selection:text-white">
+
+    <!-- ==========================================
+         1. STICKY NAVIGATION BAR
+    =========================================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand / Name -->
+                <a href="#top" class="flex items-center space-x-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-teal-600 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-teal-700 transition-colors">
+                        SB
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="font-serif font-semibold text-slate-900 dark:text-white text-lg tracking-tight block leading-none">Saikat Baul</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium tracking-wide uppercase">Computer Science</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" id="desktop-nav">
+                    <a href="#about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">About</a>
+                    <a href="#research" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Research</a>
+                    <a href="#publications" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Publications</a>
+                    <a href="#teaching" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Teaching</a>
+                    <a href="#supervision" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Supervision</a>
+                    <a href="#contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Actions: Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center space-x-2">
+                    <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode" class="p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <i id="theme-icon-dark" class="fa-solid fa-moon text-base hidden dark:inline-block"></i>
+                        <i id="theme-icon-light" class="fa-solid fa-sun text-base inline-block dark:hidden"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+            <a href="#research" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Research</a>
+            <a href="#publications" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Publications</a>
+            <a href="#teaching" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Teaching</a>
+            <a href="#supervision" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Supervision</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ==========================================
+             2. HERO SECTION
+        =========================================== -->
+        <section class="relative overflow-hidden py-16 md:py-24 lg:py-28 bg-white dark:bg-slate-950 border-b border-slate-200/70 dark:border-slate-800/70">
+            <!-- Subtle Background Decorative Element -->
+            <div class="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] opacity-50 pointer-events-none"></div>
+            
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Left Column: Portrait Frame -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-start order-1 lg:order-1">
+                        <div class="relative group w-64 sm:w-80 lg:w-full max-w-sm">
+                            <!-- Offset decorative frame -->
+                            <div class="absolute -inset-3 rounded-2xl border-2 border-teal-600/20 dark:border-teal-500/20 transform translate-x-3 translate-y-3 transition-transform group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                <img 
+                                    src="Photo/Me/SB.jpeg" 
+                                    onerror="this.src='https://drive.google.com/file/d/1yCa3Sk0EBZzPOcna4bMydMmAhaPMxOQy/view?usp=sharing'"
+                                    alt="Saikat Baul Portrait" 
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Academic Bio & CTA -->
+                    <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-2">
+                        <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60 mb-5">
+                            <i class="fa-solid fa-user-graduate mr-2"></i> Faculty Member
+                        </div>
+                        
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
+                            Saikat Baul
+                        </h1>
+                        
+                        <h2 class="mt-3 text-xl sm:text-2xl font-medium text-teal-700 dark:text-teal-400">
+                            Lecturer of Computer Science
+                        </h2>
+                        
+                        <p class="mt-2 text-base font-medium text-slate-500 dark:text-slate-400">
+                            Department of Computer Science, American International University-Bangladesh
+                        </p>
+
+                        <p class="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            My research bridges software engineering and applied artificial intelligence. Passionate about bridging theoretical research with impactful teaching and student mentorship.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-4">
+                            <a href="#publications" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-slate-900 dark:bg-teal-600 text-white font-medium text-sm sm:text-base shadow-md hover:bg-teal-700 dark:hover:bg-teal-500 transition-all hover:-translate-y-0.5">
+                                <i class="fa-solid fa-book-open mr-2"></i> View Publications
+                            </a>
+                            <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-medium text-sm sm:text-base border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 transition-all hover:-translate-y-0.5">
+                                <i class="fa-regular fa-envelope mr-2"></i> Contact Me
+                            </a>
+                        </div>
+
+                        <!-- Academic & Social Links -->
+                        <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-center lg:justify-start space-x-5">
+                            <a href="https://scholar.google.com/citations?user=4oWx7ZcAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="fa-brands fa-google-scholar"></i>
+                            </a>
+                            <a href="https://www.scopus.com/authid/detail.uri?authorId=59479501900" aria-label="Scopus" title="Scopus" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="fa-brands fa-stripe-s"></i>
+                            </a>
+                            <a href="https://orcid.org/0000-0001-6274-6201" aria-label="ORCID" title="ORCID" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="fa-brands fa-orcid"></i>
+                            </a>
+                            <a href="https://www.researchgate.net/profile/Saikat-Baul" aria-label="ResearchGate" title="ResearchGate" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="fab fa-researchgate"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/saikatbaul/" aria-label="LinkedIn" title="LinkedIn" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="fa-brands fa-linkedin"></i>
+                            </a>
+                            <a href="https://www.facebook.com/itzsaikatbaul/" aria-label="Facebook" title="Facebook" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="fa-brands fa-square-facebook"></i>
+                            </a>
+                            <a href="https://github.com/saikatbaul" aria-label="GitHub" title="GitHub" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="fa-brands fa-square-github"></i>
+                            </a>
+                            <a href="mailto:saikatbaul@aiub.edu" aria-label="Email" title="Email" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="fa-solid fa-square-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. ABOUT & ACADEMIC METRICS STRIP
+        =========================================== -->
+        <section id="about" class="py-16 md:py-24 bg-slate-50 dark:bg-slate-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-7xl">
+                    <span class="text-teal-700 dark:text-teal-400 font-semibold text-sm uppercase tracking-wider">Biography</span>
+                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">About My Academic Journey</h2>
+                    <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
+                        I joined the Department of Computer Science at the American International University-Bangladesh (AIUB) as a Lecturer in 2024, having previously served as an Instructor in the same department. I earned my Bachelor of Science in Computer Science and Engineering from AIUB in 2022, followed by my Master of Science in Computer Science, with a specialization in Software Engineering, in 2023. My academic and professional journey reflects my commitment to higher education, teaching, and continuous academic development.
+                    </p>
+                </div>
+
+                <!-- 4-Card Academic Stats Strip -->
+                <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <!-- Stat 1 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-file-lines text-lg"></i>
+                        </div>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">13+</div>
+                        <div class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">Published Papers</div>
+                    </div>
+                    
+                    <!-- Stat 2 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border border-slate-200 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/60 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-quote-right text-lg"></i>
+                        </div>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">50+</div>
+                        <div class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">Total Citations</div>
+                    </div>
+
+                    <!-- Stat 3 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border border-slate-200 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-chalkboard-user text-lg"></i>
+                        </div>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">10</div>
+                        <div class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">Courses Taught</div>
+                    </div>
+
+                    <!-- Stat 4 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border border-slate-200 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-user-graduate text-lg"></i>
+                        </div>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">6+</div>
+                        <div class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">Supervised Theses</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. RESEARCH INTERESTS & ACTIVE PROJECTS
+        =========================================== -->
+        <section id="research" class="py-16 md:py-24 bg-white dark:bg-slate-950 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <span class="text-teal-700 dark:text-teal-400 font-semibold text-sm uppercase tracking-wider">Research Focus</span>
+                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Research Interests</h2>
+                </div>
+
+                <!-- Research Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="research-grid">
+                    <!-- Card 1: Software Engineering -->
+                    <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-code text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-2">Software Engineering</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Software project management, process re-engineering, UML-based system design, and requirements engineering.
+                        </p>
+                    </div>
+
+                    <!-- Card 2: Machine Learning -->
+                    <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/60 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-brain text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-2">Machine Learning</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Applied machine learning, hybrid deep learning architectures, and explainable AI for healthcare diagnostics and cybersecurity.
+                        </p>
+                    </div>
+
+                    <!-- Card 3: Computer Vision -->
+                    <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-eye text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-2">Computer Vision</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Real-time lightweight vision applications, facial landmark tracking, and medical imaging analysis.
+                        </p>
+                    </div>
+
+                    <!-- Card 4: Blockchain -->
+                    <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-link text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-2">Blockchain</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Secure, transparent distributed ledgers for supply chain management and AI-integrated security frameworks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==========================================
+             5. FILTERABLE PUBLICATIONS SECTION
+        =========================================== -->
+        <section id="publications" class="py-16 md:py-24 bg-slate-50 dark:bg-slate-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-teal-700 dark:text-teal-400 font-semibold text-sm uppercase tracking-wider">Scholarship</span>
+                        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Research Publications</h2>
+                    </div>
+
+                    <!-- Filter Pills -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterPublications('All')" class="pub-filter active px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white dark:bg-teal-600 transition-colors">All</button>
+                        <button onclick="filterPublications('Journal')" class="pub-filter px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Journal Articles</button>
+                        <button onclick="filterPublications('Conference')" class="pub-filter px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Conference Papers</button>
+                        <button onclick="filterPublications('Book')" class="pub-filter px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Book Chapters</button>
+                    </div>
+                </div>
+
+                <!-- Publications List -->
+                <div id="publications-list" class="space-y-4">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. TEACHING & COURSES (WITH TABS)
+        =========================================== -->
+        <section id="teaching" class="py-16 md:py-24 bg-white dark:bg-slate-950 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-teal-700 dark:text-teal-400 font-semibold text-sm uppercase tracking-wider">Instruction</span>
+                        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Teaching & Courses</h2>
+                    </div>
+
+                    <!-- Filter Pills -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchCourseTab('theorycourses')" id="tab-theorycourses" class="course-tab px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Theory Courses</button>
+                        <button onclick="switchCourseTab('labcourses')" id="tab-labcourses" class="course-tab px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Lab Courses</button>
+                    </div>
+                </div>
+               
+                <!-- Course Cards Container -->
+                <div id="courses-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. SUPERVISION & STUDENT ACHIEVEMENTS
+        =========================================== -->
+        <section id="supervision" class="py-16 md:py-24 bg-slate-50 dark:bg-slate-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-teal-700 dark:text-teal-400 font-semibold text-sm uppercase tracking-wider">Mentorship</span>
+                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Thesis Supervision & Student Achievements</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Highlight 1 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60"><i class="fa-solid fa-trophy mr-1"></i> Best Poster Award</span>
+                            <span class="text-xs text-slate-400 font-medium">2026</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white">Undergraduate Thesis Group [G35]</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Guided undergraduate thesis students in designing a fast, lightweight NLP defense model for real-time SMS/smishing detection. Recognized with Best Poster Award at AIUB Thesis Day (Spring 2025–2026) and accepted at ICDMIS 2026 (Springer LNNS).
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+                            <i class="fa-solid fa-users mr-1.5 text-teal-600"></i> Shanto Debnath, Shoham Podder, Md. Sanjid Hasan & S.M. Ashikullha Mhamud
+                        </div>
+                    </div>
+
+                    <!-- Highlight 2 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/60"><i class="fa-solid fa-user-graduate mr-1"></i> Thesis Advising</span>
+                            <span class="text-xs text-slate-400 font-medium">Active</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white">Undergraduate Research Group</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Currently supervising 40 undergraduate thesis students (10 groups) working on software engineering, computer vision, natural language processing, internet of things, generative artificial intelligence, and explainable artificial intelligence.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+                            <i class="fa-solid fa-flask mr-1.5 text-teal-600"></i> Software and Artificial Intelligence Lab [SAIL]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             8. CONTACT & OFFICE HOURS SECTION
+        =========================================== -->
+        <section id="contact" class="py-16 md:py-24 bg-white dark:bg-slate-950 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                    
+                    <!-- Left Column: Info & Office Hours Table -->
+                    <div class="lg:col-span-5">
+                        <span class="text-teal-700 dark:text-teal-400 font-semibold text-sm uppercase tracking-wider">Get in Touch</span>
+                        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Contact & Office Hours</h2>
+                        <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Prospective undergraduate students, research collaborators, and enrolled students are welcome to reach out via email or visit during weekly office hours.
+                        </p>
+
+                        <div class="mt-8 space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-teal-700 dark:text-teal-400 shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-slate-900 dark:text-white text-sm">Office Location</div>
+                                    <div class="text-sm text-slate-600 dark:text-slate-400">Room-DN0623, Building-D, American International University-Bangladesh</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-teal-700 dark:text-teal-400 shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-slate-900 dark:text-white text-sm">Academic Email</div>
+                                    <a href="mailto:saikatbaul@aiub.edu" class="text-sm text-teal-700 dark:text-teal-400 hover:underline">saikatbaul@aiub.edu</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Office Hours Table -->
+                        <div class="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-slate-900">
+                            <div class="px-5 py-3 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 font-semibold text-sm text-slate-900 dark:text-white">
+                                <i class="fa-regular fa-clock mr-2 text-teal-600"></i> Weekly Office Hours
+                            </div>
+                            <table class="w-full text-sm text-left">
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    <tr>
+                                        <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Sunday & Tuesday</td>
+                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">12:30 PM – 03:00 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Monday & Wednesday</td>
+                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">01:00 PM – 03:00 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Thursday</td>
+                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">11:00 AM – 05:00 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Research Advising</td>
+                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">By Appointment</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Contact Form -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <h3 class="font-serif text-2xl font-bold text-slate-900 dark:text-white mb-6">Send a Direct Message</h3>
+                            
+                            <form id="contact-form" novalidate class="space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Full Name *</label>
+                                        <input type="text" id="name" required placeholder="e.g. Jane Doe" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-shadow text-sm">
+                                        <p class="hidden text-xs text-red-600 mt-1" id="error-name">Please enter your name.</p>
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email Address *</label>
+                                        <input type="email" id="email" required placeholder="jane@university.edu" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-shadow text-sm">
+                                        <p class="hidden text-xs text-red-600 mt-1" id="error-email">Please enter a valid email address.</p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Inquiry Type</label>
+                                    <select id="subject" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-shadow text-sm">
+                                        <option value="student">Course / Student Inquiry</option>
+                                        <option value="research">Research Collaboration</option>
+                                        <option value="supervision">Thesis Supervision</option>
+                                        <option value="speaking">Keynote / Invited Talk</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message *</label>
+                                    <textarea id="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-shadow text-sm resize-none"></textarea>
+                                    <p class="hidden text-xs text-red-600 mt-1" id="error-message">Please enter a message (at least 10 characters).</p>
+                                </div>
+
+                                <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-slate-900 dark:bg-teal-600 text-white font-medium text-sm hover:bg-teal-700 dark:hover:bg-teal-500 transition-all shadow-md hover:-translate-y-0.5 flex items-center justify-center">
+                                    <i class="fa-regular fa-paper-plane mr-2"></i> Send Message
+                                </button>
+
+                                <!-- Success Feedback Banner -->
+                                <div id="form-success" class="hidden p-4 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 text-sm flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-0.5"></i>
+                                    <div>
+                                        <strong class="font-semibold">Message sent successfully!</strong> Thank you for reaching out. I will respond within 1–2 academic business days.
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         9. MINIMALIST FOOTER
+    =========================================== -->
+    <footer class="bg-slate-900 dark:bg-slate-950 text-slate-400 border-t border-slate-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-center sm:text-left">
+                &copy; <span id="year"></span> Saikat Baul. Department of Computer Science, American International University-Bangladesh.
+            </div>
+            <a href="#top" class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition-colors">
+                Back to Top <i class="fa-solid fa-arrow-up ml-2"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         INTERACTIVE MODALS (RESEARCH & SYLLABUS)
+    =========================================== -->
+    
+    <!-- Syllabus Modal -->
+    <div id="syllabus-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'syllabus-modal')">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
+            <button onclick="closeModal('syllabus-modal')" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-1" id="sm-code">CSC 4101</div>
+            <h3 class="font-serif text-2xl font-bold text-slate-900 dark:text-white mb-3" id="sm-title">Course Title</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" id="sm-overview">Course overview</p>
+            <h4 class="font-semibold text-sm text-slate-900 dark:text-white mb-2">Key Modules:</h4>
+            <ul id="sm-topics" class="list-disc list-inside text-sm text-slate-600 dark:text-slate-400 space-y-1 mb-5"></ul>
+            <div class="text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-4">
+                <i class="fa-solid fa-circle-info mr-1 text-teal-600"></i> Full course description is available for everyone on the <a href="https://www.aiub.edu/faculties/fst/ug-course-catalog" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 dark:text-teal-400 hover:underline">AIUB Website</a>.
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERACTIVITY
+    =========================================== -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        /* ----------------------------------------
+         * 1. Dark / Light Mode Toggle
+         * -------------------------------------- */
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+
+        // Check saved preference or system preference
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+        } else {
+            htmlEl.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        /* ----------------------------------------
+         * 2. Mobile Menu Toggle
+         * -------------------------------------- */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+            } else {
+                mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        /* ----------------------------------------
+         * 3. Scroll-Spy Navigation Highlighting
+         * -------------------------------------- */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-teal-700', 'dark:text-teal-400', 'bg-teal-50/70', 'dark:bg-teal-950/50');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-teal-700', 'dark:text-teal-400', 'bg-teal-50/70', 'dark:bg-teal-950/50');
+                }
+            });
+        });
+        
+        /* ----------------------------------------
+         * 5. Teaching Courses Tabs & Syllabus Modal
+         * -------------------------------------- */
+        const coursesData = {
+            theorycourses: [
+                {
+                    code: 'CSC 1102',
+                    title: 'Introduction to Programming Language',
+                    level: 'Undergraduate',
+                    desc: 'Core principles of structured programming, algorithmic problem-solving, control flow, modular functions, arrays, and memory management basics.',
+                    topics: [
+                        'Variables, Data Types & Operators',
+                        'Control Structures & Loops',
+                        'Functions & Recursion',
+                        'Arrays, Strings & Pointers'
+                    ]
+                },
+                {
+                    code: 'CSC 2108',
+                    title: 'Introduction to Database',
+                    level: 'Undergraduate',
+                    desc: 'Covers designing ER models and diagrams, applying normalization, analyzing systems for DBMS implementation, and writing complex SQL queries and joins.',
+                    topics: [
+                        'ER Models & Diagrams',
+                        'Normalization Processes',
+                        'SQL Queries & Joins',
+                        'System Analysis for DBMS Implementation'
+                    ]
+                },
+                {
+                    code: 'CSC 2210',
+                    title: 'Object Oriented Programming 2 (C#)',
+                    level: 'Undergraduate',
+                    desc: 'Hands-on development with C# and the .NET Framework, culminating in a group project built using .NET Solution Architectures.',
+                    topics: [
+                        '.NET Framework & C# Language Basics',
+                        'Console, Windows & WPF User Interfaces',
+                        'Components, .NET Assemblies & Data Manipulation',
+                        'Testing, Debugging, Deployment & Security'
+                    ]
+                },
+                {
+                    code: 'CSC 3112',
+                    title: 'Software Engineering',
+                    level: 'Undergraduate',
+                    desc: 'End-to-end software development life cycles, agile methodologies, system modeling, architectural design, and collaborative engineering practices.',
+                    topics: [
+                        'SDLC & Agile Methodologies',
+                        'Requirements & UML Modeling',
+                        'Software Architecture & Design',
+                        'Version Control & Project Delivery'
+                    ]
+                },
+                {
+                    code: 'CSC 4160',
+                    title: 'Software Requirement Engineering',
+                    level: 'Undergraduate',
+                    desc: 'Systematic processes for eliciting, analyzing, specifying, validating, and managing functional and non-functional software requirements.',
+                    topics: [
+                        'Requirements Elicitation Techniques',
+                        'Analysis & Feasibility Studies',
+                        'SRS Documentation Standards',
+                        'Validation & Change Management'
+                    ]
+                },
+                {
+                    code: 'CSC 4270',
+                    title: 'Software Development Project Management',
+                    level: 'Undergraduate',
+                    desc: 'Assess and prepare a project plan using standard project planning processes and tools, assess project-associated risks, and prepare risk management documentation.',
+                    topics: [
+                        'Standard Project Planning Processes & Tools',
+                        'Scope, Estimation & Scheduling',
+                        'Project Risk Assessment',
+                        'Risk Management Documentation'
+                    ]
+                },
+                {
+                    code: 'CSC 4271',
+                    title: 'Software Quality and Testing',
+                    level: 'Undergraduate',
+                    desc: 'Principles of software quality assurance, verification and validation, test case design, defect management, and automated testing strategies.',
+                    topics: [
+                        'Software Quality Perspectives & Metrics',
+                        'Black-Box & White-Box Testing',
+                        'Code Reviews & Inspections',
+                        'Test Automation & Defect Tracking'
+                    ]
+                }
+            ],
+            labcourses: [
+                {
+                    code: 'CSC 1101',
+                    title: 'Introduction to Computer Studies',
+                    level: 'Undergraduate',
+                    desc: 'Designed for 1st-semester students to introduce computer studies, the four-year CSE program structure, university policies, VUES, digital piracy, and academic integrity alongside fundamental computing concepts.',
+                    topics: [
+                        'Number Systems, Hardware & Software Systems',
+                        'Flowchart Design & Operating Systems',
+                        'Safe Internet Browsing & Office-365 Tools',
+                        'CISCO IT Essentials Training'
+                    ]
+                },
+                {
+                    code: 'CSC 1103',
+                    title: 'Introduction to Programming Language Lab',
+                    level: 'Undergraduate',
+                    desc: 'Hands-on laboratory sessions applying structured programming concepts to implement, debug, and test algorithmic solutions.',
+                    topics: [
+                        'Control Flow & Loop Implementations',
+                        'Modular Coding with Functions',
+                        'Array & String Manipulation',
+                        'Debugging & Console I/O'
+                    ]
+                },
+                {
+                    code: 'CSC 2107',
+                    title: 'Data Structure Lab',
+                    level: 'Undergraduate',
+                    desc: 'Practical implementation and performance analysis of linear and non-linear data structures alongside fundamental searching and sorting algorithms.',
+                    topics: [
+                        'Stacks, Queues & Linked Lists',
+                        'Trees, Heaps & Graphs',
+                        'Searching & Sorting Algorithms',
+                        'Time & Space Complexity Analysis'
+                    ]
+                }
+            ]
+        };
+
+        function switchCourseTab(tabKey) {
+            // Update tab button styles
+            document.querySelectorAll('.course-tab').forEach(btn => {
+                btn.className = 'course-tab px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
+            });
+            const activeBtn = document.getElementById(`tab-${tabKey}`);
+            activeBtn.className = 'course-tab px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white dark:bg-teal-600 transition-colors';
+
+            // Render cards
+            const container = document.getElementById('courses-container');
+            container.innerHTML = coursesData[tabKey].map((c, idx) => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">${c.code}</span>
+                            <span class="text-xs font-medium text-teal-700 dark:text-teal-400">${c.level}</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-2">${c.title}</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${c.desc}</p>
+                    </div>
+                    <button onclick="openSyllabusModal('${tabKey}', ${idx})" class="mt-6 w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-teal-600 hover:text-teal-700 dark:hover:text-teal-400 transition-colors flex items-center justify-center">
+                        <i class="fa-regular fa-file-lines mr-2"></i> Syllabus Overview
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openSyllabusModal(tabKey, idx) {
+            const c = coursesData[tabKey][idx];
+            document.getElementById('sm-code').textContent = `${c.code} • ${c.level}`;
+            document.getElementById('sm-title').textContent = c.title;
+            document.getElementById('sm-overview').textContent = c.desc;
+            document.getElementById('sm-topics').innerHTML = c.topics.map(t => `<li>${t}</li>`).join('');
+            document.getElementById('syllabus-modal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function closeModalOnBackdrop(event, modalId) {
+            if (event.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        // Initialize default tab
+        switchCourseTab('theorycourses');
+
+        /* ----------------------------------------
+         * 6. Filterable Publications
+         * -------------------------------------- */
+        const publicationsData = [
+            {
+                id: 13,
+                type: 'Book',
+                title: 'Technological Advances in Generative and Explainable AI for Next-Generation Cyber Defense',
+                authors: 'Saikat Baul, Jubayer Ahamed, Md Sajid Bin-Faisal, Md Khairul Alam Mazumder, Dipta Gomes and Victor Stany Rozario',
+                venue: 'The Rise of Explainable and Generative AI-Driven Cyber and Information Security',
+                year: '2026',
+                edition: '1st Edition',
+                pages: '1-34',
+                publisher: 'IGI Global Scientific Publishing',
+                scopus: true,
+                wos: false,
+                url: 'https://doi.org/10.4018/979-8-3373-7852-7.ch001',
+                abstract: 'This manuscript surveys the transformative convergence of Generative AI (GenAI) and Explainable AI (XAI) in cybersecurity, addressing computational democratization and evolving threats like polymorphic malware 2.0, LLM-chaining, deepfakes, and adversarial poisoning. Through systematic review of 2022-2025 literature, it analyzes GenAI applications in SOCs such as dynamic playbooks, LLM threat hunting, GAN synthetic data - and critiques XAI limitations (e.g., SHAP latency), proposing neuro-symbolic hybrids and federated frameworks. Hardware innovations like AI-driven Trojan detection and PUFs are evaluated alongside taxonomies for unified paradigms. Findings reveal enhanced detection accuracy and interpretability, yet gaps in real-time scalability persist. Future directions emphasize causal reasoning, adversarial robustness, and regulatory compliance for trustworthy cyber defense.'
+            },
+            {
+                id: 12,
+                type: 'Book',
+                title: 'Transforming Science Education Through Generative AI Through Adaptive Learning, Ethical Practices, and Inclusive Curriculum Design',
+                authors: 'Dipta Gomes, Saikat Baul, Jubayer Ahamed and Dip Nandi',
+                venue: 'Harnessing Generative Artificial Intelligence for Science Education',
+                year: '2026',
+                edition: '1st Edition',
+                pages: '163-206',
+                publisher: 'IGI Global Scientific Publishing',
+                scopus: true,
+                wos: false,
+                url: 'https://doi.org/10.4018/979-8-3373-2913-0.ch006',
+                abstract: 'This chapter explores the integration of GenAI into STEM education with a primary focus on Science education. It examines how GenAI can revolutionize teaching and learning by providing adaptive learning environments, personalized assessments, and real-time feedback that cater to the diverse needs of students also ensuring the ethical challenges associated with the implementation of GenAI, including concerns around bias, transparency, data privacy, and academic integrity. The chapter emphasizes the importance of balancing technological innovation with ethical practices to ensure equitable access and responsible use of GenAI tools. Looking ahead, the chapter outlines key future directions, including the refinement of adaptive learning tools and the need for AI literacy programs for educators. The chapter concludes by highlighting the potential of GenAI to transform science education while ensuring that it is used in ways that promote fairness, inclusivity, and accountability.'
+            },
+            {
+                id: 11,
+                type: 'Journal',
+                title: 'Blockchain Applications in Bangladesh: Integrating AI and ML for Enhanced Security and Efficiency',
+                authors: 'Farzana Bente Alam, Ratan Rana, Saikat Baul and AKM Mahbubur Rahman',
+                venue: 'Dianli Xitong Baohu yu Kongzhi / Power System Protection and Control',
+                year: '2025',
+                volume: '53',
+                issue: '4',
+                pages: '364-376',
+                scopus: true,
+                wos: false,
+                url: 'https://pspac.info/index.php/dlbh/article/view/154',
+                abstract: 'Blockchain technology promises to transform data integrity and transparency across industries. This paper examines how blockchain can be applied in four major sectors of Bangladesh - healthcare, finance, electronic voting, and pensions - to address longstanding challenges. We rewrite and enhance prior analyses with real-world data from Bangladesh and South Asia, and propose technical architectures tailored to each sector. We also explore how AI/ML techniques (for fraud detection, trust scoring, anomaly detection, etc.) can integrate with blockchain networks to further bolster security and trust. Each sector\'s section presents a system architecture diagram and discusses implementation considerations. We include performance metrics (e.g. consensus throughput) and adoption trends using actual data, presented via graphs and tables for clarity. The paper provides a comprehensive and up-to-date blueprint for adopting blockchain in Bangladesh\'s public and private sectors.'
+            },
+            {
+                id: 10,
+                type: 'Conference',
+                title: 'BrainCL: Brain Tumor Diagnosis Using Hybrid Deep Learning and Machine Learning Techniques',
+                authors: 'Nusrat Jahan Trisna, Saikat Baul, Md. Khairul Alam Mazumder, Md. Ariful Islam and Farzana Bente Alam',
+                venue: '8th IEOM Bangladesh International Conference on Industrial Engineering and Operations Management',
+                year: '2025',
+                pages: '1555-1564',
+                location: 'Dhaka, Bangladesh',
+                date: 'December 20-21, 2025',
+                scopus: false,
+                wos: false,
+                url: 'https://doi.org/10.46254/BA08.20250287',
+                abstract: 'Magnetic Resonance Imaging (MRI) is an important diagnostic tool for the diagnosis of brain tumors but is limited when achieving accurate classification and segmentation, especially with small sized or irregularly outlined tumors. To overcome these shortcomings, this study puts forward a hybrid model combining Convolutional Neural Networks (CNNs) and Long Short-Term Memory (LSTM) networks with the objective of achieving maximum classification accuracy while maintaining minimal model simplicity. The suggested approach is compared with individual CNN, Random Forest (RF), Extreme Learning Machine (ELM), and LSTM models for comparison of performance. Experimental results demonstrate that the hybrid CNN–LSTM model outperforms the comparative approaches, with accuracy being 94.50%, precision being 94.55%, and recall being 94.51%. Moreover, the model provides strong ROCAUC performance, good tumor localization, and real-time applicability. With a balance in terms of accuracy and computation efficiency, the proposed framework offers a strong diagnostic tool to support radiologists in the timely detection, improve treatment planning, and in turn, patient outcomes.'
+            },
+            {
+                id: 9,
+                type: 'Journal',
+                title: "Development of a Real-time Driver's Drowsiness Detection System Using MediaPipe Face Mesh",
+                authors: 'Saikat Baul, Md Ratan Rana, Nusrat Jahan Trisna and Farzana Bente Alam',
+                venue: 'International Journal of Engineering and Manufacturing (IJEM)',
+                year: '2025',
+                volume: '15',
+                issue: '5',
+                pages: '46-57',
+                scopus: true,
+                wos: false,
+                url: 'https://doi.org/10.5815/ijem.2025.05.04',
+                abstract: 'Recently, accidents caused by drowsy driving have emerged as a significant concern for society, often resulting in severe consequences for victims, including fatalities. Lives are the most valuable asset in the world and deserve greater safety on the road. Given the urgency, it is essential to develop an effective drowsiness detection system that can identify drowsiness in drivers and take necessary steps to alert them before any unfortunate incident occurs. Dlib and MediaPipe Face Mesh have shown promising results. However, most previous studies have relied solely on blinking patterns to detect drowsiness, while some have combined blinking with yawning patterns. The proposed research focuses on creating a straightforward drowsy driver detection system using Python, incorporating OpenCV and MediaPipe Face Mesh. The shape detector provided by MediaPipe Face Mesh assists in finding critical facial coordinates, allowing for the calculation of the driver\'s eye aspect ratio, mouth aspect ratio, and head tilt angle from video input. The system\'s performance evaluation utilizes standardized public datasets and real-time video footage. Notably, in both scenarios, the system exhibited remarkable recognition accuracy. A performance comparison was undertaken, demonstrating the proposed method\'s effectiveness. The proposed system has the potential to enhance travel safety and efficiency when integrated with vehicles\' supplementary safety features and automation technology.'
+            },
+            {
+                id: 8,
+                type: 'Conference',
+                title: "Blockchain technology is revolutionizing the pharmaceutical industry's drug supply chain management",
+                authors: 'Md Ariful Islam, Sanzida Mannan Chuity, Tofayet Sultan, Saikat Baul, Jubayer Ahamed and Md Iftekharul Mobin',
+                venue: "3rd International Conference on Computing Advancements - ICCA 2024",
+                year: '2025',
+                pages: '1081-1088',
+                location: 'Dhaka, Bangladesh',
+                date: 'October 17-18, 2024',
+                scopus: true,
+                wos: false,
+                url: 'https://doi.org/10.1145/3723178.3723321',
+                abstract: 'Counterfeit pharmaceuticals provide a serious challenge to the pharmaceutical business, resulting in large financial losses and putting patient health at risk. To address this issue, a strong system for tracking and tracing medicine delivery throughout the supply chain process is required. Because of its ability to properly handle and track the supply chain, blockchain technology has emerged as a potential solution. The installation of a unique blockchain-based pharmaceutical supply chain management system is the topic of this report. In the smart pharmaceutical business, the suggested solution uses Hyperledger Fabric, a blockchain platform, to continually monitor and trace the drug delivery process. The method improves supply chain visibility, reduces the risk of counterfeit medications, and promotes patient safety by using the transparency and security provided by blockchain technology. The study addresses the implementation of the blockchain-based medicine supply chain management module and provides test results to evaluate the system\'s effectiveness and usability. Pharmaceutical firms may strengthen their supply chain procedures and address the issues posed by counterfeit medications by implementing blockchain technology.'
+            },
+            {
+                id: 7,
+                type: 'Conference',
+                title: 'A comprehensive study to assist decision-makers in determining software design between four UML diagrams',
+                authors: 'Saikat Baul, Jubayer Ahamed, Md Ariful Islam, Md Khairul Alam Mazumder, Tofayet Sultan and Dip Nandi',
+                venue: "3rd International Conference on Computing Advancements - ICCA 2024",
+                year: '2025',
+                pages: '232-238',
+                location: 'Dhaka, Bangladesh',
+                date: 'October 17-18, 2024',
+                scopus: true,
+                wos: false,
+                url: 'https://doi.org/10.1145/3723178.3723209',
+                abstract: 'UML is a graphical language that allows software engineers and developers to design, describe, and represent software systems. While UML cannot be defined as a programming language, it provides graphical representations which help software developers in understanding various results of programs or defects. UML diagrams are essential in software engineering as they offer a standardized approach for visually expressing system design and behavior. A clear and well-defined visual representation of the code\'s structure and flow allows developers to effectively allocate resources, set work priorities, and improve the overall efficiency of the development process. The interdependence of these diagrams requires their consistency, as any discrepancies may result in problems during software development processes that depend on them. Establishing defined consistency criteria and recognizing, analyzing, and resolving any differences is essential. This research study investigates the enhancement of software design by strategically choosing UML (Unified Modelling Language) diagrams, with a specific focus on Class, Sequence, Use Case, and Activity diagrams. This study aims to determine the advantages and suitable uses of each diagram form to improve the clarity and effectiveness of the design process. The study evaluates the strengths of different diagrams in various settings and contexts. It offers advice to assist in selecting the most appropriate diagram depending on specific design criteria. In our study, we provide a comprehensive analysis of the UML diagram. Also, we provide a decision-making method. The decision-makers will choose a suitable diagram for their project by following the phases.'
+            },
+            {
+                id: 6,
+                type: 'Conference',
+                title: 'The Effective AI Mechanisms for Breast Cancer Classification and Prediction',
+                authors: 'Jubayer Ahamed, Saikat Baul, Md Asraf Ali and Dip Nandi',
+                venue: '7th IEOM Bangladesh International Conference on Industrial Engineering and Operations Management',
+                year: '2024',
+                pages: '501-512',
+                location: 'Dhaka, Bangladesh',
+                date: 'December 21-23, 2024',
+                scopus: false,
+                wos: false,
+                url: 'https://doi.org/10.46254/BA07.20240063',
+                abstract: 'In recent times, breast cancer has become one of the major health concerns for women which can have a severe impact on the overall well-being of the affected and may even result in death. Women, being an essential part of today\'s world, require a top-notch healthcare system that can ensure their overall well-being and address even sensitive issues like breast cancer. So, it is essential to develop a breast cancer detection system that can detect breast cancer effectively and discriminate between dangerous malignant and benign tumors incorporating advanced machine learning techniques. Notably, promising results have been shown by algorithms like K-Nearest Neighbors, Decision Trees, and Naïve Bayes. Nevertheless, previous studies have only examined the model\'s overall performance. The models contain no information regarding the multiclass performances of the evaluation matrices. To address these gaps, this study aims to identify the most efficient algorithm for classifying and predicting breast cancer. The analysis comprises a dataset that encompasses two distinct kinds of breast tumors: Malignant and Benign. This study evaluates the performance of the three mentioned methods by conducting thorough experiments employing k-fold cross-validation. Furthermore, the multiclass classification of various tumors showed superior performance compared to the K-Nearest Neighbors technique and other algorithms. This approach for evaluating the performance of several categories would provide important findings and an in-depth understanding of the overall model\'s performance which can be useful for future research.'
+            },
+            {
+                id: 5,
+                type: 'Conference',
+                title: 'Advancements in Lung Cancer Detection: Harnessing Machine Learning for Early Diagnosis and Precision Medicine',
+                authors: 'Nusrat Jahan Trisna, Saikat Baul, Rahul Das Joy and Khandaker Tabin Hasan',
+                venue: '7th IEOM Bangladesh International Conference on Industrial Engineering and Operations Management',
+                year: '2024',
+                pages: '1140-1151',
+                location: 'Dhaka, Bangladesh',
+                date: 'December 21-23, 2024',
+                scopus: false,
+                wos: false,
+                url: 'https://doi.org/10.46254/BA07.20240196',
+                abstract: 'ALung cancer is a common and fatal disease worldwide. Early identification is essential to effectively treating the condition and enhancing patient outcomes. One way to improve lung cancer diagnosis is to use advances in deep learning. The current research discusses three, ResNet-50, Inception V3, and MobileNet, to detect lung cancer from computed tomography (CT) images. Based on the assessments, MobileNet demonstrated superior performance to the other analyzed networks, achieving an accuracy rate of 99%. This indicates that MobileNet has an exemplary architecture for tasks related to lung cancer diagnosis compared to Restnet50 and Inception v3. The impact of data augmentation and normalization techniques on model performance was also investigated. These results determine the suitability of deep learning models for comparable medical imaging tasks.'
+            },
+            {
+                id: 4,
+                type: 'Journal',
+                title: 'An Overview of Operating Systems Based on Microkernel Technology and their Essential Components',
+                authors: 'Md Ratan Rana and Saikat Baul',
+                venue: 'International Journal of Information Engineering and Electronic Business (IJIEEB)',
+                year: '2024',
+                volume: '16',
+                issue: '6',
+                pages: '18-28',
+                scopus: true,
+                wos: false,
+                url: 'https://doi.org/10.5815/ijieeb.2024.06.02',
+                abstract: 'In conventional monolithic operating system architecture, the kernel delivers all the necessary services to the application programs. The microkernel operating system is important in several areas such as industrial control systems, embedded systems, and real-time systems. As the requirements of the operating system increase, the kernel expands in size and increases complexity. The introduction of Operating Systems focusing on Microkernels was due to the difficulties mentioned above caused by Operating Systems with Monolithic kernels. Operating systems based on microkernels offer enhanced security and flexibility to the system. A comprehensive review of eleven distinct operating systems based on the microkernel architecture is presented in this study. Some microkernels provide great advantages like strong security, better performance, and reliability also some microkernels have disadvantages like increased complexity, high cost in making, and low performance. The three main components of the study are process scheduling, memory management, and inter-process communication. This overview provides a comprehension of the various advances in creating operating systems based on microkernel technology. The data sources included books, research papers, and official documentation of individual microkernels.'
+            },
+            {
+                id: 3,
+                type: 'Journal',
+                title: "A Real-time Light-weight Computer Vision Application for Driver's Drowsiness Detection",
+                authors: 'Saikat Baul, Md Ratan Rana and Farzana Alam',
+                venue: 'International Journal of Engineering and Manufacturing (IJEM)',
+                year: '2024',
+                volume: '14',
+                issue: '2',
+                pages: '23-33',
+                scopus: true,
+                wos: false,
+                url: 'https://doi.org/10.5815/ijem.2024.02.02',
+                abstract: 'The issue of drowsiness while operating a motor vehicle is an increasingly common occurrence that has been found to contribute significantly to a substantial number of fatal accidents annually. The urgency of the current situation necessitates implementing a solution to mitigate accidents and fatalities. The present study aims to investigate a less intricate and less expensive but remarkably efficient approach for detecting drowsiness in drivers, in contrast to the existing complex systems developed for this purpose. This paper focuses on developing a simple drowsy driver detection system utilizing the Python programming language and integrating the OpenCV and Dlib models. The shape detector provided by Dlib is employed to accurately determine the spatial coordinates of the facial landmarks within the given video input. This enables the detection of drowsiness by monitoring various factors such as the aspect ratios of the eyes, mouth, and the angle of head tilt. The performance evaluation of the system under consideration is conducted through the utilization of standardized public datasets and real-time video footage. When tested with dataset image inputs, the system showed exceptional recognition accuracy. The performance comparison is done to show the efficacy of the proposed approach. Traveling can be made safer and more effective by combining the proposed system with additional safety features and automation technology in cars.'
+            },
+            {
+                id: 2,
+                type: 'Journal',
+                title: 'Analyzing Database Security and A Study of Ownership Protection using Watermarking Algorithm',
+                authors: 'S. Baul and M. R. Rana',
+                venue: 'International Journal of Scientific Research in Computer Science, Engineering and Information Technology (IJSRCSEIT)',
+                year: '2022',
+                volume: '8',
+                issue: '6',
+                pages: '208-216',
+                scopus: false,
+                wos: false,
+                url: 'https://doi.org/10.32628/CSEIT228620',
+                abstract: 'This paper is an analysis of database security and a study of ownership protection using the watermarking algorithm. Information is a crucial component of a database, and customers rely on service providers to have a solid system in place to guard against malicious attacks and data breaches. To boost the database security level, a few different types of approaches are used. The watermarking algorithm is one of those approaches. Digital watermarking is an important sub-field of information concealment technology research. It is a technology that incorporates identifying data into digital works. To protect digital product copyright, the basic idea is to embed confidential information in digital products such as images, audio, and video to achieve data fusion. The current digital watermarking technology has made significant progress in the field of multimedia information (such as images, audio, and video). It is resistant to frequent database attacks.'
+            },
+            {
+                id: 1,
+                type: 'Journal',
+                title: 'Analyzing Different Software Project Management Tools and Proposing A New Project Management Tool Using Process Re-engineering On Open-source and SAAS Platforms for A Developing Country Like Bangladesh',
+                authors: 'Saikat Baul, Md Ratan Rana, Sakimul Karim Adan, Nazia Tafannum and Farzana Alam',
+                venue: 'International Journal of Advances in Electronics and Computer Science (IJAECS)',
+                year: '2022',
+                volume: '9',
+                issue: '7',
+                pages: '29-37',
+                scopus: false,
+                wos: false,
+                url: 'https://ssrn.com/abstract=4245160',
+                abstract: 'This paper analyzes and evaluates different software project management tools that help the team to plan, manage, optimize resources, and monitor the project progress. The ICT industry in Bangladesh has immense prospects in driving the country\'s economy, and it has grown by 28%-40% annually since 2010 each year. But though we have huge benefits over low development costs, clients of the developed country are not very satisfied with the quality of the software. So in this paper, we are proposing an open source-based project management tool that will serve small to medium-sized software firms at no cost. The software firms will maintain the software engineering best practices by using the software. As" openness" becomes one of society\'s hallmarks in the 21st century and extends into innovation, research, and standardssetting, an open-source system has become an integral part of the business. Because of the speed and the scale at which it has happened, open-source is central to strategy today. But we do not have any cloud access in an Open-source system. For that reason, in this paper, we also have tried to propose the same tool with more options in the Software as a Service (SaaS) environment.'
+            }
+        ];
+
+        function getTypeLabel(type) {
+            if (type === 'Journal') return 'Journal Article';
+            if (type === 'Conference') return 'Conference Paper';
+            if (type === 'Book') return 'Book Chapter';
+            return type;
+        }
+
+        function getMetadataHtml(pub) {
+            const items = [];
+            if (pub.type === 'Book') {
+                if (pub.edition) items.push(`<span><strong class="text-slate-700 dark:text-slate-300">Edition:</strong> ${pub.edition}</span>`);
+                if (pub.pages) items.push(`<span><strong class="text-slate-700 dark:text-slate-300">Pages:</strong> ${pub.pages}</span>`);
+                if (pub.publisher) items.push(`<span><strong class="text-slate-700 dark:text-slate-300">Publisher:</strong> ${pub.publisher}</span>`);
+            } else if (pub.type === 'Journal') {
+                if (pub.volume) items.push(`<span><strong class="text-slate-700 dark:text-slate-300">Volume:</strong> ${pub.volume}</span>`);
+                if (pub.issue) items.push(`<span><strong class="text-slate-700 dark:text-slate-300">Issue:</strong> ${pub.issue}</span>`);
+                if (pub.pages) items.push(`<span><strong class="text-slate-700 dark:text-slate-300">Pages:</strong> ${pub.pages}</span>`);
+            } else if (pub.type === 'Conference') {
+                if (pub.pages) items.push(`<span><strong class="text-slate-700 dark:text-slate-300">Pages:</strong> ${pub.pages}</span>`);
+                if (pub.location) items.push(`<span><strong class="text-slate-700 dark:text-slate-300">Location:</strong> ${pub.location}</span>`);
+                if (pub.date) items.push(`<span><strong class="text-slate-700 dark:text-slate-300">Date:</strong> ${pub.date}</span>`);
+            }
+
+            if (items.length === 0) return '';
+            return `<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">${items.join('')}</div>`;
+        }
+
+        function filterPublications(category) {
+            document.querySelectorAll('#publications .pub-filter').forEach(btn => {
+                btn.className = 'pub-filter px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
+            });
+            event.target.className = 'pub-filter active px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white dark:bg-teal-600 transition-colors';
+
+            renderPublications(category);
+        }
+
+        function renderPublications(category) {
+            const list = document.getElementById('publications-list');
+            const filtered = category === 'All' ? publicationsData : publicationsData.filter(p => p.type === category);
+
+            list.innerHTML = filtered.map(pub => `
+                <article class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 transition-all hover:border-slate-300 dark:hover:border-slate-700">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">${getTypeLabel(pub.type)}</span>
+                        ${pub.scopus ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Scopus</span>` : ''}
+                        ${pub.wos ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">Web of Science</span>` : ''}
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${pub.year}</span>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">${pub.title}</h3>
+                    <p class="mt-1.5 text-sm text-slate-700 dark:text-slate-300">${pub.authors}</p>
+                    <p class="mt-0.5 text-sm italic text-slate-500 dark:text-slate-400">${pub.venue}</p>
+                    ${getMetadataHtml(pub)}
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <button onclick="toggleAbstract(${pub.id})" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-teal-600 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">
+                            <i class="fa-solid fa-align-left mr-1.5"></i> Abstract
+                        </button>
+                        ${pub.url ? `
+                        <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-teal-600 hover:text-teal-700 dark:hover:text-teal-400 transition-colors inline-flex items-center">
+                            <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i> Publication Link
+                        </a>` : ''}
+                    </div>
+
+                    <div id="abstract-${pub.id}" class="abstract-content">
+                        <div class="p-4 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <strong class="text-slate-900 dark:text-white">Abstract:</strong> ${pub.abstract}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function toggleAbstract(id) {
+            const el = document.getElementById(`abstract-${id}`);
+            el.classList.toggle('open');
+        }
+
+        // Initial render of publications
+        renderPublications('All');
+
+        /* ----------------------------------------
+         * 7. Contact Form Validation & Submit
+         * -------------------------------------- */
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let valid = true;
+
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+
+            // Reset errors
+            ['name', 'email', 'message'].forEach(f => document.getElementById(`error-${f}`).classList.add('hidden'));
+
+            if (name.value.trim().length < 2) {
+                document.getElementById('error-name').classList.remove('hidden');
+                valid = false;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+                document.getElementById('error-email').classList.remove('hidden');
+                valid = false;
+            }
+            if (message.value.trim().length < 10) {
+                document.getElementById('error-message').classList.remove('hidden');
+                valid = false;
+            }
+
+            if (valid) {
+                document.getElementById('form-success').classList.remove('hidden');
+                contactForm.reset();
+                setTimeout(() => {
+                    document.getElementById('form-success').classList.add('hidden');
+                }, 6000);
+            }
+        });
+    </script>
+</body>
+</html>
