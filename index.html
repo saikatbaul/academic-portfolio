@@ -251,12 +251,8 @@
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-2">
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">About My Academic Journey</h2>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="openModal('work-modal')" type="button" class="inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm">
-                                <i class="fa-solid fa-briefcase mr-2 text-teal-600 dark:text-teal-400"></i> Work Experience
-                            </button>
-                            <button onclick="openModal('education-modal')" type="button" class="inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm">
-                                <i class="fa-solid fa-graduation-cap mr-2 text-teal-600 dark:text-teal-400"></i> Academic Background
-                            </button>
+                            <button onclick="openModal('work-modal')" type="button" class="inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm">Work Experience</button>
+                            <button onclick="openModal('education-modal')" type="button" class="inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm"></i> Academic Background</button>
                         </div>
                     </div>
                     <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
@@ -483,7 +479,7 @@
                             Awarded 2<sup>nd</sup> Place in the IEOM Human Factors and Ergonomics Competition for paper titled <em>"Advancements in Lung Cancer Detection: Harnessing Machine Learning for Early Diagnosis and Precision Medicine"</em>, advancing ML-driven early diagnosis and precision care.
                         </p>
                         <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
-                            <i class="fa-solid fa-users mr-1.5 text-indigo-500"></i> Nusrat Jahan Trisna, Saikat Baul, Rahul Das Joy & Prof. Dr. Khandaker Tabin Hasan
+                            <i class="fa-solid fa-users mr-1.5 text-indigo-500"></i> Nusrat Jahan Trisna, Saikat Baul, Rahul Das Joy & Khandaker Tabin Hasan
                         </div>
                     </div>
                 </div>
@@ -543,12 +539,18 @@
                             <table class="w-full text-sm text-left">
                                 <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                                     <tr>
-                                        <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Sunday & Tuesday</td>
+                                        <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300" rowspan="2">Sunday & Tuesday</td>
                                         <td class="px-5 py-3 text-slate-600 dark:text-slate-400">12:30 PM - 03:00 PM</td>
                                     </tr>
                                     <tr>
-                                        <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Monday & Wednesday</td>
-                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">01:00 PM - 03:00 PM</td>
+                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">05:00 PM - 06:00 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300" rowspan="2">Monday & Wednesday</td>
+                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">10:00 AM - 11:30 AM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">05:00 PM - 06:00 PM</td>
                                     </tr>
                                     <tr>
                                         <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Thursday</td>
@@ -560,6 +562,15 @@
                                     </tr>
                                 </tbody>
                             </table>
+                        </div>
+                        <!-- Visitor Counter Card -->
+                        <div class="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-slate-900">
+                            <div class="px-5 py-3 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 font-semibold text-sm text-slate-900 dark:text-white">
+                                <i class="fa-solid fa-eye mr-2 text-teal-600"></i> Visitor Counter
+                            </div>
+                            <div class="flex justify-center overflow-hidden rounded-lg py-3">
+                                <a href="https://info.flagcounter.com/qxtj"><img src="https://s05.flagcounter.com/count/qxtj/bg_FFFFFF/txt_3D3D3D/border_FFFFFF/columns_3/maxflags_36/viewers_3/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a>
+                            </div>
                         </div>
                     </div>
 
@@ -726,8 +737,7 @@
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">2022 - 2023</span>
                     </div>
                     <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">American International University-Bangladesh</p>
-                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Grade:</strong> CGPA 3.96 out of 4.00</p>
-                    <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Major:</strong> Software Engineering</p>
+                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">CGPA:</strong> 3.96 out of 4.00</p>
                 </div>
 
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
@@ -736,7 +746,7 @@
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">2018 - 2022</span>
                     </div>
                     <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">American International University-Bangladesh</p>
-                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Grade:</strong> CGPA 3.85 out of 4.00</p>
+                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">CGPA:</strong> 3.85 out of 4.00</p>
                 </div>
 
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
@@ -745,7 +755,7 @@
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">2015 - 2017</span>
                     </div>
                     <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Ideal College</p>
-                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Grade:</strong> GPA 4.17 out of 5.00</p>
+                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">GPA:</strong> 4.17 out of 5.00</p>
                 </div>
 
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
@@ -754,7 +764,7 @@
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">2005 - 2015</span>
                     </div>
                     <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Nababganj Pilot High School</p>
-                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Grade:</strong> GPA 4.89 out of 5.00</p>
+                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">GPA:</strong> 4.89 out of 5.00</p>
                 </div>
             </div>
         </div>
