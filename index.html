@@ -15,7 +15,17 @@
     
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+    <!-- Prevent Dark Mode Flash (FOUC) -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
     <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
@@ -56,7 +66,7 @@
             opacity: 0;
         }
         .abstract-content.open {
-            max-height: 500px;
+            max-height: 1500px;
             opacity: 1;
             margin-top: 0.75rem;
         }
@@ -105,7 +115,7 @@
                     <a href="#research" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Research</a>
                     <a href="#publications" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Publications</a>
                     <a href="#teaching" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Teaching</a>
-                    <a href="#supervision" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Supervision</a>
+                    <a href="#achievements" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Achievements</a>
                     <a href="#contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Contact</a>
                 </nav>
 
@@ -129,7 +139,7 @@
             <a href="#research" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Research</a>
             <a href="#publications" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Publications</a>
             <a href="#teaching" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Teaching</a>
-            <a href="#supervision" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Supervision</a>
+            <a href="#achievements" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Achievements</a>
             <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
         </div>
     </header>
@@ -153,7 +163,7 @@
                             <div class="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                                 <img 
                                     src="Photo/Me/SB.jpeg" 
-                                    onerror="this.src='https://drive.google.com/file/d/1yCa3Sk0EBZzPOcna4bMydMmAhaPMxOQy/view?usp=sharing'"
+                                    onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1yCa3Sk0EBZzPOcna4bMydMmAhaPMxOQy'"
                                     alt="Saikat Baul Portrait" 
                                     class="w-full h-full object-cover"
                                 >
@@ -194,26 +204,32 @@
                         </div>
 
                         <!-- Academic & Social Links -->
-                        <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-center lg:justify-start space-x-5">
-                            <a href="https://scholar.google.com/citations?user=4oWx7ZcAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
-                                <i class="fa-brands fa-google-scholar"></i>
+                        <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-5">
+                            <a href="https://scholar.google.com/citations?user=4oWx7ZcAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="ai ai-google-scholar-square"></i>
                             </a>
-                            <a href="https://www.scopus.com/authid/detail.uri?authorId=59479501900" aria-label="Scopus" title="Scopus" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
-                                <i class="fa-brands fa-stripe-s"></i>
+                            <a href="https://www.scopus.com/authid/detail.uri?authorId=59479501900" target="_blank" rel="noopener noreferrer" aria-label="Scopus" title="Scopus" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="ai ai-scopus-square"></i>
                             </a>
-                            <a href="https://orcid.org/0000-0001-6274-6201" aria-label="ORCID" title="ORCID" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
-                                <i class="fa-brands fa-orcid"></i>
+                            <a href="https://www.webofscience.com/wos/author/record/NKQ-5928-2025" target="_blank" rel="noopener noreferrer" aria-label="WOS" title="WOS" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="ai ai-clarivate-square"></i>
                             </a>
-                            <a href="https://www.researchgate.net/profile/Saikat-Baul" aria-label="ResearchGate" title="ResearchGate" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
-                                <i class="fab fa-researchgate"></i>
+                            <a href="https://orcid.org/0000-0001-6274-6201" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="ai ai-orcid-square"></i>
                             </a>
-                            <a href="https://www.linkedin.com/in/saikatbaul/" aria-label="LinkedIn" title="LinkedIn" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                            <a href="https://www.researchgate.net/profile/Saikat-Baul" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" title="ResearchGate" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="ai ai-researchgate-square"></i>
+                            </a>
+                            <a href="https://www.aiub.edu/faculty-list/faculty-profile?q=saikatbaul" target="_blank" rel="noopener noreferrer" aria-label="Work Affiliation" title="Work Affiliation" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                                <i class="ai ai-archive-square"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/saikatbaul/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
                                 <i class="fa-brands fa-linkedin"></i>
                             </a>
-                            <a href="https://www.facebook.com/itzsaikatbaul/" aria-label="Facebook" title="Facebook" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                            <a href="https://www.facebook.com/itzsaikatbaul/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
                                 <i class="fa-brands fa-square-facebook"></i>
                             </a>
-                            <a href="https://github.com/saikatbaul" aria-label="GitHub" title="GitHub" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
+                            <a href="https://github.com/saikatbaul" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
                                 <i class="fa-brands fa-square-github"></i>
                             </a>
                             <a href="mailto:saikatbaul@aiub.edu" aria-label="Email" title="Email" class="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400 transition-colors text-xl">
@@ -232,7 +248,17 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-7xl">
                     <span class="text-teal-700 dark:text-teal-400 font-semibold text-sm uppercase tracking-wider">Biography</span>
-                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">About My Academic Journey</h2>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-2">
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">About My Academic Journey</h2>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="openModal('work-modal')" type="button" class="inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm">
+                                <i class="fa-solid fa-briefcase mr-2 text-teal-600 dark:text-teal-400"></i> Work Experience
+                            </button>
+                            <button onclick="openModal('education-modal')" type="button" class="inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm">
+                                <i class="fa-solid fa-graduation-cap mr-2 text-teal-600 dark:text-teal-400"></i> Academic Background
+                            </button>
+                        </div>
+                    </div>
                     <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
                         I joined the Department of Computer Science at the American International University-Bangladesh (AIUB) as a Lecturer in 2024, having previously served as an Instructor in the same department. I earned my Bachelor of Science in Computer Science and Engineering from AIUB in 2022, followed by my Master of Science in Computer Science, with a specialization in Software Engineering, in 2023. My academic and professional journey reflects my commitment to higher education, teaching, and continuous academic development.
                     </p>
@@ -245,12 +271,12 @@
                         <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60 flex items-center justify-center mb-5">
                             <i class="fa-solid fa-file-lines text-lg"></i>
                         </div>
-                        <div class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">13+</div>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">13</div>
                         <div class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">Published Papers</div>
                     </div>
                     
                     <!-- Stat 2 -->
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border border-slate-200 dark:border-slate-800">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
                         <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/60 flex items-center justify-center mb-5">
                             <i class="fa-solid fa-quote-right text-lg"></i>
                         </div>
@@ -259,7 +285,7 @@
                     </div>
 
                     <!-- Stat 3 -->
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border border-slate-200 dark:border-slate-800">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
                         <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 flex items-center justify-center mb-5">
                             <i class="fa-solid fa-chalkboard-user text-lg"></i>
                         </div>
@@ -268,11 +294,11 @@
                     </div>
 
                     <!-- Stat 4 -->
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border border-slate-200 dark:border-slate-800">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
                         <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60 flex items-center justify-center mb-5">
                             <i class="fa-solid fa-user-graduate text-lg"></i>
                         </div>
-                        <div class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">6+</div>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">6</div>
                         <div class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">Supervised Theses</div>
                     </div>
                 </div>
@@ -351,10 +377,10 @@
 
                     <!-- Filter Pills -->
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="filterPublications('All')" class="pub-filter active px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white dark:bg-teal-600 transition-colors">All</button>
-                        <button onclick="filterPublications('Journal')" class="pub-filter px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Journal Articles</button>
-                        <button onclick="filterPublications('Conference')" class="pub-filter px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Conference Papers</button>
-                        <button onclick="filterPublications('Book')" class="pub-filter px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Book Chapters</button>
+                        <button onclick="filterPublications('All', this)" class="pub-filter active px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-white dark:bg-teal-600 transition-colors">All</button>
+                        <button onclick="filterPublications('Journal', this)" class="pub-filter inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm">Journal Articles</button>
+                        <button onclick="filterPublications('Conference', this)" class="pub-filter inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm">Conference Papers</button>
+                        <button onclick="filterPublications('Book', this)" class="pub-filter inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm">Book Chapters</button>
                     </div>
                 </div>
 
@@ -378,8 +404,8 @@
 
                     <!-- Filter Pills -->
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="switchCourseTab('theorycourses')" id="tab-theorycourses" class="course-tab px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Theory Courses</button>
-                        <button onclick="switchCourseTab('labcourses')" id="tab-labcourses" class="course-tab px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Lab Courses</button>
+                        <button onclick="switchCourseTab('theorycourses')" id="tab-theorycourses" class="course-tab inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm">Theory Courses</button>
+                        <button onclick="switchCourseTab('labcourses')" id="tab-labcourses" class="course-tab inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm">Lab Courses</button>
                     </div>
                 </div>
                
@@ -391,43 +417,73 @@
         </section>
 
         <!-- ==========================================
-             7. SUPERVISION & STUDENT ACHIEVEMENTS
+             7. PERSONAL & STUDENT ACHIEVEMENTS
         =========================================== -->
-        <section id="supervision" class="py-16 md:py-24 bg-slate-50 dark:bg-slate-900/50">
+        <section id="achievements" class="py-16 md:py-24 bg-slate-50 dark:bg-slate-900/50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl mb-12">
-                    <span class="text-teal-700 dark:text-teal-400 font-semibold text-sm uppercase tracking-wider">Mentorship</span>
-                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Thesis Supervision & Student Achievements</h2>
+                    <span class="text-teal-700 dark:text-teal-400 font-semibold text-sm uppercase tracking-wider">Excellence</span>
+                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Personal & Student Achievements</h2>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Highlight 1 -->
                     <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60"><i class="fa-solid fa-trophy mr-1"></i> Best Poster Award</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">Student</span>
                             <span class="text-xs text-slate-400 font-medium">2026</span>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white">Undergraduate Thesis Group [G35]</h3>
+                        <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-trophy mr-2"></i>Best Poster Award</h3>
                         <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Guided undergraduate thesis students in designing a fast, lightweight NLP defense model for real-time SMS/smishing detection. Recognized with Best Poster Award at AIUB Thesis Day (Spring 2025–2026) and accepted at ICDMIS 2026 (Springer LNNS).
+                            Guided undergraduate thesis students in designing a fast, lightweight NLP defense model for real-time SMS/smishing detection. Recognized with Best Poster Award at AIUB Thesis Day (Spring 25-26) and accepted at ICDMIS 2026 (Springer LNNS).
                         </p>
                         <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
-                            <i class="fa-solid fa-users mr-1.5 text-teal-600"></i> Shanto Debnath, Shoham Podder, Md. Sanjid Hasan & S.M. Ashikullha Mhamud
+                            <i class="fa-solid fa-users mr-1.5 text-teal-500"></i> Shanto Debnath, Shoham Podder, Md. Sanjid Hasan & S.M. Ashikullha Mhamud
                         </div>
                     </div>
 
                     <!-- Highlight 2 -->
                     <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/60"><i class="fa-solid fa-user-graduate mr-1"></i> Thesis Advising</span>
-                            <span class="text-xs text-slate-400 font-medium">Active</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/60">Personal</span>
+                            <span class="text-xs text-slate-400 font-medium">2025</span>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white">Undergraduate Research Group</h3>
+                        <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-medal mr-2"></i>Summa Cum Laude</h3>
                         <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Currently supervising 40 undergraduate thesis students (10 groups) working on software engineering, computer vision, natural language processing, internet of things, generative artificial intelligence, and explainable artificial intelligence.
+                            Awarded the Summa Cum Laude (Gold Medal) at the 22nd Convocation of American International University-Bangladesh, recognizing outstanding academic excellence and dedication throughout the M.Sc. in Computer Science program.
                         </p>
                         <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
-                            <i class="fa-solid fa-flask mr-1.5 text-teal-600"></i> Software and Artificial Intelligence Lab [SAIL]
+                            <i class="fa-solid fa-school mr-1.5 text-rose-500"></i> American International University-Bangladesh
+                        </div>
+                    </div>
+
+                    <!-- Highlight 3 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/60">Personal</span>
+                            <span class="text-xs text-slate-400 font-medium">2025</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-award mr-2"></i>Instructor Excellence Award</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Awarded the 2024 Instructor Excellence - Expert Level Award by Cisco Networking Academy, recognizing advanced instructional mastery, technical proficiency, and sustained contributions to student learning and academy initiatives.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+                            <i class="fa-solid fa-building mr-1.5 text-rose-500"></i> Cisco Networking Academy
+                        </div>
+                    </div>
+
+                    <!-- Highlight 4 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">Research</span>
+                            <span class="text-xs text-slate-400 font-medium">2024</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-trophy mr-2"></i>IEOM Competition Award</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Awarded 2<sup>nd</sup> Place in the IEOM Human Factors and Ergonomics Competition for paper titled <em>"Advancements in Lung Cancer Detection: Harnessing Machine Learning for Early Diagnosis and Precision Medicine"</em>, advancing ML-driven early diagnosis and precision care.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+                            <i class="fa-solid fa-users mr-1.5 text-indigo-500"></i> Nusrat Jahan Trisna, Saikat Baul, Rahul Das Joy & Prof. Dr. Khandaker Tabin Hasan
                         </div>
                     </div>
                 </div>
@@ -456,7 +512,7 @@
                                 </div>
                                 <div>
                                     <div class="font-semibold text-slate-900 dark:text-white text-sm">Office Location</div>
-                                    <div class="text-sm text-slate-600 dark:text-slate-400">Room-DN0623, Building-D, American International University-Bangladesh</div>
+                                    <div class="text-sm text-slate-600 dark:text-slate-400">Room-DN0623, Building-D, AIUB</div>
                                 </div>
                             </div>
                             <div class="flex items-start space-x-3">
@@ -468,26 +524,35 @@
                                     <a href="mailto:saikatbaul@aiub.edu" class="text-sm text-teal-700 dark:text-teal-400 hover:underline">saikatbaul@aiub.edu</a>
                                 </div>
                             </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-teal-700 dark:text-teal-400 shrink-0">
+                                    <i class="fa-solid fa-at"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-slate-900 dark:text-white text-sm">Personal Email</div>
+                                    <a href="mailto:saikatbaul.cs@gmail.com" class="text-sm text-teal-700 dark:text-teal-400 hover:underline">saikatbaul.cs@gmail.com</a>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Office Hours Table -->
                         <div class="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-slate-900">
                             <div class="px-5 py-3 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 font-semibold text-sm text-slate-900 dark:text-white">
-                                <i class="fa-regular fa-clock mr-2 text-teal-600"></i> Weekly Office Hours
+                                <i class="fa-solid fa-clock mr-2 text-teal-600"></i> Weekly Office Hours
                             </div>
                             <table class="w-full text-sm text-left">
                                 <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                                     <tr>
                                         <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Sunday & Tuesday</td>
-                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">12:30 PM – 03:00 PM</td>
+                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">12:30 PM - 03:00 PM</td>
                                     </tr>
                                     <tr>
                                         <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Monday & Wednesday</td>
-                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">01:00 PM – 03:00 PM</td>
+                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">01:00 PM - 03:00 PM</td>
                                     </tr>
                                     <tr>
                                         <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Thursday</td>
-                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">11:00 AM – 05:00 PM</td>
+                                        <td class="px-5 py-3 text-slate-600 dark:text-slate-400">11:00 AM - 05:00 PM</td>
                                     </tr>
                                     <tr>
                                         <td class="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">Research Advising</td>
@@ -541,7 +606,7 @@
                                 <div id="form-success" class="hidden p-4 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 text-sm flex items-start space-x-3">
                                     <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-0.5"></i>
                                     <div>
-                                        <strong class="font-semibold">Message sent successfully!</strong> Thank you for reaching out. I will respond within 1–2 academic business days.
+                                        <strong class="font-semibold">Opening your email app...</strong> Please press Send in your email client to deliver the message to <strong>saikatbaul@aiub.edu</strong>.
                                     </div>
                                 </div>
                             </form>
@@ -558,7 +623,7 @@
     <footer class="bg-slate-900 dark:bg-slate-950 text-slate-400 border-t border-slate-800 py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="text-sm text-center sm:text-left">
-                &copy; <span id="year"></span> Saikat Baul. Department of Computer Science, American International University-Bangladesh.
+                &copy; <span id="year"></span> Saikat Baul
             </div>
             <a href="#top" class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition-colors">
                 Back to Top <i class="fa-solid fa-arrow-up ml-2"></i>
@@ -571,7 +636,7 @@
     =========================================== -->
     
     <!-- Syllabus Modal -->
-    <div id="syllabus-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'syllabus-modal')">
+    <div id="syllabus-modal" role="dialog" aria-modal="true" aria-labelledby="sm-title" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'syllabus-modal')">
         <div class="modal-panel bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
             <button onclick="closeModal('syllabus-modal')" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark"></i>
@@ -583,6 +648,114 @@
             <ul id="sm-topics" class="list-disc list-inside text-sm text-slate-600 dark:text-slate-400 space-y-1 mb-5"></ul>
             <div class="text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-4">
                 <i class="fa-solid fa-circle-info mr-1 text-teal-600"></i> Full course description is available for everyone on the <a href="https://www.aiub.edu/faculties/fst/ug-course-catalog" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 dark:text-teal-400 hover:underline">AIUB Website</a>.
+            </div>
+        </div>
+    </div>
+
+    <!-- Work Experience Modal -->
+    <div id="work-modal" role="dialog" aria-modal="true" aria-labelledby="work-modal-title" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'work-modal')">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
+            <button onclick="closeModal('work-modal')" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-1">Career</div>
+            <h3 id="work-modal-title" class="font-serif text-2xl font-bold text-slate-900 dark:text-white mb-5">Work Experience</h3>
+
+            <div class="space-y-4">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-semibold text-slate-900 dark:text-white">Lecturer</h4>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">Full-time</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">American International University-Bangladesh</p>
+                    <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1.5"></i>Jan 2024 - Present</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-semibold text-slate-900 dark:text-white">Course Instructor</h4>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">Contract</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Enhancing Digital Government &amp; Economy Project</p>
+                    <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1.5"></i>May 2024 - Jan 2025</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-semibold text-slate-900 dark:text-white">Instructor</h4>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">Contract</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">American International University-Bangladesh</p>
+                    <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1.5"></i>Sep 2023 - Jan 2024</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-semibold text-slate-900 dark:text-white">Trainee Software Engineer</h4>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Internship</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">InfoLink Limited</p>
+                    <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1.5"></i>Apr 2022 - Jun 2022</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-semibold text-slate-900 dark:text-white">Teaching Assistant</h4>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Internship</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">American International University-Bangladesh</p>
+                    <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1.5"></i>May 2021 - Aug 2021</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Education Modal -->
+    <div id="education-modal" role="dialog" aria-modal="true" aria-labelledby="education-modal-title" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'education-modal')">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
+            <button onclick="closeModal('education-modal')" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-1">Education</div>
+            <h3 id="education-modal-title" class="font-serif text-2xl font-bold text-slate-900 dark:text-white mb-5">Academic Background</h3>
+
+            <div class="space-y-4">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <h4 class="font-semibold text-slate-900 dark:text-white">MSc, Computer Science</h4>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">2022 - 2023</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">American International University-Bangladesh</p>
+                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Grade:</strong> CGPA 3.96 out of 4.00</p>
+                    <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Major:</strong> Software Engineering</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <h4 class="font-semibold text-slate-900 dark:text-white">BSc, Computer Science & Engineering</h4>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">2018 - 2022</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">American International University-Bangladesh</p>
+                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Grade:</strong> CGPA 3.85 out of 4.00</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <h4 class="font-semibold text-slate-900 dark:text-white">HSC, Science</h4>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">2015 - 2017</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Ideal College</p>
+                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Grade:</strong> GPA 4.17 out of 5.00</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <h4 class="font-semibold text-slate-900 dark:text-white">SSC, Science</h4>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">2005 - 2015</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Nababganj Pilot High School</p>
+                    <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Grade:</strong> GPA 4.89 out of 5.00</p>
+                </div>
             </div>
         </div>
     </div>
@@ -636,6 +809,11 @@
             });
         });
 
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.classList.add('overflow-hidden');
+        }
+
         /* ----------------------------------------
          * 3. Scroll-Spy Navigation Highlighting
          * -------------------------------------- */
@@ -666,6 +844,7 @@
             theorycourses: [
                 {
                     code: 'CSC 1102',
+                    current: '',
                     title: 'Introduction to Programming Language',
                     level: 'Undergraduate',
                     desc: 'Core principles of structured programming, algorithmic problem-solving, control flow, modular functions, arrays, and memory management basics.',
@@ -678,6 +857,7 @@
                 },
                 {
                     code: 'CSC 2108',
+                    current: '',
                     title: 'Introduction to Database',
                     level: 'Undergraduate',
                     desc: 'Covers designing ER models and diagrams, applying normalization, analyzing systems for DBMS implementation, and writing complex SQL queries and joins.',
@@ -690,6 +870,7 @@
                 },
                 {
                     code: 'CSC 2210',
+                    current: '',
                     title: 'Object Oriented Programming 2 (C#)',
                     level: 'Undergraduate',
                     desc: 'Hands-on development with C# and the .NET Framework, culminating in a group project built using .NET Solution Architectures.',
@@ -702,6 +883,7 @@
                 },
                 {
                     code: 'CSC 3112',
+                    current: 'Taking',
                     title: 'Software Engineering',
                     level: 'Undergraduate',
                     desc: 'End-to-end software development life cycles, agile methodologies, system modeling, architectural design, and collaborative engineering practices.',
@@ -714,6 +896,7 @@
                 },
                 {
                     code: 'CSC 4160',
+                    current: '',
                     title: 'Software Requirement Engineering',
                     level: 'Undergraduate',
                     desc: 'Systematic processes for eliciting, analyzing, specifying, validating, and managing functional and non-functional software requirements.',
@@ -726,6 +909,7 @@
                 },
                 {
                     code: 'CSC 4270',
+                    current: 'Taking',
                     title: 'Software Development Project Management',
                     level: 'Undergraduate',
                     desc: 'Assess and prepare a project plan using standard project planning processes and tools, assess project-associated risks, and prepare risk management documentation.',
@@ -738,6 +922,7 @@
                 },
                 {
                     code: 'CSC 4271',
+                    current: '',
                     title: 'Software Quality and Testing',
                     level: 'Undergraduate',
                     desc: 'Principles of software quality assurance, verification and validation, test case design, defect management, and automated testing strategies.',
@@ -752,6 +937,7 @@
             labcourses: [
                 {
                     code: 'CSC 1101',
+                    current: '',
                     title: 'Introduction to Computer Studies',
                     level: 'Undergraduate',
                     desc: 'Designed for 1st-semester students to introduce computer studies, the four-year CSE program structure, university policies, VUES, digital piracy, and academic integrity alongside fundamental computing concepts.',
@@ -764,6 +950,7 @@
                 },
                 {
                     code: 'CSC 1103',
+                    current: '',
                     title: 'Introduction to Programming Language Lab',
                     level: 'Undergraduate',
                     desc: 'Hands-on laboratory sessions applying structured programming concepts to implement, debug, and test algorithmic solutions.',
@@ -776,6 +963,7 @@
                 },
                 {
                     code: 'CSC 2107',
+                    current: '',
                     title: 'Data Structure Lab',
                     level: 'Undergraduate',
                     desc: 'Practical implementation and performance analysis of linear and non-linear data structures alongside fundamental searching and sorting algorithms.',
@@ -792,18 +980,21 @@
         function switchCourseTab(tabKey) {
             // Update tab button styles
             document.querySelectorAll('.course-tab').forEach(btn => {
-                btn.className = 'course-tab px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
+                btn.className = 'course-tab inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm';
             });
             const activeBtn = document.getElementById(`tab-${tabKey}`);
-            activeBtn.className = 'course-tab px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white dark:bg-teal-600 transition-colors';
+            activeBtn.className = 'course-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-white dark:bg-teal-600 transition-colors';
 
             // Render cards
             const container = document.getElementById('courses-container');
             container.innerHTML = coursesData[tabKey].map((c, idx) => `
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">${c.code}</span>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">${c.code}</span>
+                                ${c.current ? `<span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-indigo-100 dark:bg-indigo-800 text-indigo-800 dark:text-indigo-200">${c.current}</span>` : ''}
+                            </div>
                             <span class="text-xs font-medium text-teal-700 dark:text-teal-400">${c.level}</span>
                         </div>
                         <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-2">${c.title}</h3>
@@ -822,11 +1013,14 @@
             document.getElementById('sm-title').textContent = c.title;
             document.getElementById('sm-overview').textContent = c.desc;
             document.getElementById('sm-topics').innerHTML = c.topics.map(t => `<li>${t}</li>`).join('');
-            document.getElementById('syllabus-modal').classList.add('active');
+            openModal('syllabus-modal');
         }
 
         function closeModal(modalId) {
             document.getElementById(modalId).classList.remove('active');
+            if (!document.querySelector('.modal-overlay.active')) {
+                document.body.classList.remove('overflow-hidden');
+            }
         }
 
         function closeModalOnBackdrop(event, modalId) {
@@ -834,6 +1028,15 @@
                 closeModal(modalId);
             }
         }
+
+        // Close active modals with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    closeModal(modal.id);
+                });
+            }
+        });
 
         // Initialize default tab
         switchCourseTab('theorycourses');
@@ -852,6 +1055,7 @@
                 edition: '1st Edition',
                 pages: '1-34',
                 publisher: 'IGI Global Scientific Publishing',
+                scimagoId: '',
                 scopus: true,
                 wos: false,
                 url: 'https://doi.org/10.4018/979-8-3373-7852-7.ch001',
@@ -867,6 +1071,7 @@
                 edition: '1st Edition',
                 pages: '163-206',
                 publisher: 'IGI Global Scientific Publishing',
+                scimagoId: '',
                 scopus: true,
                 wos: false,
                 url: 'https://doi.org/10.4018/979-8-3373-2913-0.ch006',
@@ -882,6 +1087,7 @@
                 volume: '53',
                 issue: '4',
                 pages: '364-376',
+                scimagoId: '17700156413',
                 scopus: true,
                 wos: false,
                 url: 'https://pspac.info/index.php/dlbh/article/view/154',
@@ -897,6 +1103,7 @@
                 pages: '1555-1564',
                 location: 'Dhaka, Bangladesh',
                 date: 'December 20-21, 2025',
+                scimagoId: '',
                 scopus: false,
                 wos: false,
                 url: 'https://doi.org/10.46254/BA08.20250287',
@@ -912,6 +1119,7 @@
                 volume: '15',
                 issue: '5',
                 pages: '46-57',
+                scimagoId: '',
                 scopus: true,
                 wos: false,
                 url: 'https://doi.org/10.5815/ijem.2025.05.04',
@@ -927,6 +1135,7 @@
                 pages: '1081-1088',
                 location: 'Dhaka, Bangladesh',
                 date: 'October 17-18, 2024',
+                scimagoId: '11600154611',
                 scopus: true,
                 wos: false,
                 url: 'https://doi.org/10.1145/3723178.3723321',
@@ -942,6 +1151,7 @@
                 pages: '232-238',
                 location: 'Dhaka, Bangladesh',
                 date: 'October 17-18, 2024',
+                scimagoId: '11600154611',
                 scopus: true,
                 wos: false,
                 url: 'https://doi.org/10.1145/3723178.3723209',
@@ -957,6 +1167,7 @@
                 pages: '501-512',
                 location: 'Dhaka, Bangladesh',
                 date: 'December 21-23, 2024',
+                scimagoId: '',
                 scopus: false,
                 wos: false,
                 url: 'https://doi.org/10.46254/BA07.20240063',
@@ -972,10 +1183,11 @@
                 pages: '1140-1151',
                 location: 'Dhaka, Bangladesh',
                 date: 'December 21-23, 2024',
+                scimagoId: '',
                 scopus: false,
                 wos: false,
                 url: 'https://doi.org/10.46254/BA07.20240196',
-                abstract: 'ALung cancer is a common and fatal disease worldwide. Early identification is essential to effectively treating the condition and enhancing patient outcomes. One way to improve lung cancer diagnosis is to use advances in deep learning. The current research discusses three, ResNet-50, Inception V3, and MobileNet, to detect lung cancer from computed tomography (CT) images. Based on the assessments, MobileNet demonstrated superior performance to the other analyzed networks, achieving an accuracy rate of 99%. This indicates that MobileNet has an exemplary architecture for tasks related to lung cancer diagnosis compared to Restnet50 and Inception v3. The impact of data augmentation and normalization techniques on model performance was also investigated. These results determine the suitability of deep learning models for comparable medical imaging tasks.'
+                abstract: 'Lung cancer is a common and fatal disease worldwide. Early identification is essential to effectively treating the condition and enhancing patient outcomes. One way to improve lung cancer diagnosis is to use advances in deep learning. The current research discusses three, ResNet-50, Inception V3, and MobileNet, to detect lung cancer from computed tomography (CT) images. Based on the assessments, MobileNet demonstrated superior performance to the other analyzed networks, achieving an accuracy rate of 99%. This indicates that MobileNet has an exemplary architecture for tasks related to lung cancer diagnosis compared to ResNet-50 and Inception V3. The impact of data augmentation and normalization techniques on model performance was also investigated. These results determine the suitability of deep learning models for comparable medical imaging tasks.'
             },
             {
                 id: 4,
@@ -987,6 +1199,7 @@
                 volume: '16',
                 issue: '6',
                 pages: '18-28',
+                scimagoId: '21101244196',
                 scopus: true,
                 wos: false,
                 url: 'https://doi.org/10.5815/ijieeb.2024.06.02',
@@ -1002,6 +1215,7 @@
                 volume: '14',
                 issue: '2',
                 pages: '23-33',
+                scimagoId: '',
                 scopus: true,
                 wos: false,
                 url: 'https://doi.org/10.5815/ijem.2024.02.02',
@@ -1011,12 +1225,13 @@
                 id: 2,
                 type: 'Journal',
                 title: 'Analyzing Database Security and A Study of Ownership Protection using Watermarking Algorithm',
-                authors: 'S. Baul and M. R. Rana',
+                authors: 'Saikat Baul and Md Ratan Rana',
                 venue: 'International Journal of Scientific Research in Computer Science, Engineering and Information Technology (IJSRCSEIT)',
                 year: '2022',
                 volume: '8',
                 issue: '6',
                 pages: '208-216',
+                scimagoId: '',
                 scopus: false,
                 wos: false,
                 url: 'https://doi.org/10.32628/CSEIT228620',
@@ -1032,10 +1247,11 @@
                 volume: '9',
                 issue: '7',
                 pages: '29-37',
+                scimagoId: '',
                 scopus: false,
                 wos: false,
                 url: 'https://ssrn.com/abstract=4245160',
-                abstract: 'This paper analyzes and evaluates different software project management tools that help the team to plan, manage, optimize resources, and monitor the project progress. The ICT industry in Bangladesh has immense prospects in driving the country\'s economy, and it has grown by 28%-40% annually since 2010 each year. But though we have huge benefits over low development costs, clients of the developed country are not very satisfied with the quality of the software. So in this paper, we are proposing an open source-based project management tool that will serve small to medium-sized software firms at no cost. The software firms will maintain the software engineering best practices by using the software. As" openness" becomes one of society\'s hallmarks in the 21st century and extends into innovation, research, and standardssetting, an open-source system has become an integral part of the business. Because of the speed and the scale at which it has happened, open-source is central to strategy today. But we do not have any cloud access in an Open-source system. For that reason, in this paper, we also have tried to propose the same tool with more options in the Software as a Service (SaaS) environment.'
+                abstract: 'This paper analyzes and evaluates different software project management tools that help the team to plan, manage, optimize resources, and monitor the project progress. The ICT industry in Bangladesh has immense prospects in driving the country\'s economy, and it has grown by 28%-40% annually since 2010 each year. But though we have huge benefits over low development costs, clients of the developed country are not very satisfied with the quality of the software. So in this paper, we are proposing an open source-based project management tool that will serve small to medium-sized software firms at no cost. The software firms will maintain the software engineering best practices by using the software. As "openness" becomes one of society\'s hallmarks in the 21st century and extends into innovation, research, and standards-setting, an open-source system has become an integral part of the business. Because of the speed and the scale at which it has happened, open-source is central to strategy today. But we do not have any cloud access in an Open-source system. For that reason, in this paper, we also have tried to propose the same tool with more options in the Software as a Service (SaaS) environment.'
             }
         ];
 
@@ -1066,11 +1282,13 @@
             return `<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">${items.join('')}</div>`;
         }
 
-        function filterPublications(category) {
+        function filterPublications(category, activeBtn) {
             document.querySelectorAll('#publications .pub-filter').forEach(btn => {
-                btn.className = 'pub-filter px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
+                btn.className = 'pub-filter inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 text-sm font-medium transition-all shadow-sm';
             });
-            event.target.className = 'pub-filter active px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white dark:bg-teal-600 transition-colors';
+            if (activeBtn) {
+                activeBtn.className = 'pub-filter active px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-white dark:bg-teal-600 transition-colors';
+            }
 
             renderPublications(category);
         }
@@ -1081,25 +1299,45 @@
 
             list.innerHTML = filtered.map(pub => `
                 <article class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 transition-all hover:border-slate-300 dark:hover:border-slate-700">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">${getTypeLabel(pub.type)}</span>
-                        ${pub.scopus ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Scopus</span>` : ''}
-                        ${pub.wos ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">Web of Science</span>` : ''}
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${pub.year}</span>
-                    </div>
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">${pub.title}</h3>
-                    <p class="mt-1.5 text-sm text-slate-700 dark:text-slate-300">${pub.authors}</p>
-                    <p class="mt-0.5 text-sm italic text-slate-500 dark:text-slate-400">${pub.venue}</p>
-                    ${getMetadataHtml(pub)}
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">${getTypeLabel(pub.type)}</span>
+                                ${pub.scopus ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">Scopus</span>` : ''}
+                                ${pub.wos ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">Web of Science</span>` : ''}
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${pub.year}</span>
+                            </div>
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">${pub.title}</h3>
+                            <p class="mt-1.5 text-sm text-slate-700 dark:text-slate-300">${pub.authors}</p>
+                            <p class="mt-0.5 text-sm italic text-slate-500 dark:text-slate-400">${pub.venue}</p>
+                            ${getMetadataHtml(pub)}
 
-                    <div class="mt-4 flex flex-wrap gap-2">
-                        <button onclick="toggleAbstract(${pub.id})" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-teal-600 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">
-                            <i class="fa-solid fa-align-left mr-1.5"></i> Abstract
-                        </button>
-                        ${pub.url ? `
-                        <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-teal-600 hover:text-teal-700 dark:hover:text-teal-400 transition-colors inline-flex items-center">
-                            <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i> Publication Link
-                        </a>` : ''}
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button onclick="toggleAbstract(${pub.id})" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-teal-600 hover:text-teal-700 dark:hover:text-teal-400 transition-colors">
+                                    <i class="fa-solid fa-align-left mr-1.5"></i> Abstract
+                                </button>
+                                ${pub.url ? `
+                                <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-teal-600 hover:text-teal-700 dark:hover:text-teal-400 transition-colors inline-flex items-center">
+                                    <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i> Publication Link
+                                </a>` : ''}
+                            </div>
+                        </div>
+
+                        ${pub.scimagoId ? `
+                            <a href="https://www.scimagojr.com/journalsearch.php?q=${pub.scimagoId}&amp;tip=sid&amp;clean=0"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               title="SCImago Journal &amp; Country Rank"
+                               class="shrink-0 self-start rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-white shadow-sm hover:shadow-md transition-shadow">
+                                <img src="https://www.scimagojr.com/journal_img.php?id=${pub.scimagoId}"
+                                     srcset="https://www.scimagojr.com/journal_img.php?id=${pub.scimagoId}&amp;scale=2 2x"
+                                     width="100"
+                                     height="100"
+                                     alt="SCImago Journal &amp; Country Rank"
+                                     loading="lazy"
+                                     class="block" />
+                            </a>
+                        ` : ''}
                     </div>
 
                     <div id="abstract-${pub.id}" class="abstract-content">
@@ -1120,8 +1358,8 @@
         renderPublications('All');
 
         /* ----------------------------------------
-         * 7. Contact Form Validation & Submit
-         * -------------------------------------- */
+        * 7. Contact Form Validation & Submit
+        * -------------------------------------- */
         const contactForm = document.getElementById('contact-form');
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -1129,6 +1367,7 @@
 
             const name = document.getElementById('name');
             const email = document.getElementById('email');
+            const subjectSelect = document.getElementById('subject');
             const message = document.getElementById('message');
 
             // Reset errors
@@ -1148,6 +1387,13 @@
             }
 
             if (valid) {
+                const inquiryLabel = subjectSelect.options[subjectSelect.selectedIndex].text;
+                const emailSubject = `[Portfolio] ${inquiryLabel} from ${name.value.trim()}`;
+                const emailBody = `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nInquiry Type: ${inquiryLabel}\n\nMessage:\n${message.value.trim()}`;
+
+                // Open default email client with pre-filled details
+                window.location.href = `mailto:saikatbaul@aiub.edu?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
                 document.getElementById('form-success').classList.remove('hidden');
                 contactForm.reset();
                 setTimeout(() => {
